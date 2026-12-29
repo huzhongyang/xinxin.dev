@@ -1,12 +1,7 @@
 <script lang="ts" setup>
-const route = useRoute()
-const curPostPath = ref(route.path)
-
-const { data: allPosts } = await useFetch('/api/getAllPosts')
-
-function postClick(path: string) {
-  curPostPath.value = path
-}
+defineProps<{
+  posts: { id: string, path: string, title: string, created: string }[]
+}>()
 
 function rssClick() {
   window.open('/rss.xml', '_blank')
@@ -31,13 +26,11 @@ function rssClick() {
 
     <div p-2 w-full overflow-auto>
       <nuxt-link
-        v-for="item in allPosts" :key="item.id"
+        v-for="item in posts" :key="item.id"
         :to="item.path" w-full
-
-        @click="postClick(item.path)"
       >
         <div
-          :class="[curPostPath === item.path ? 'menu-hover-bg' : '', item.created ? 'gap-1' : '']"
+          :class="[$route.path === item.path ? 'menu-hover-bg' : '', item.created ? 'gap-1' : '']"
           class="p-2 hover:menu-hover-bg"
           flex="~ col items-start" rounded-2xl duration-400
         >

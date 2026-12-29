@@ -1,5 +1,9 @@
 import { queryCollection } from '@nuxt/content/server'
 
 export default defineEventHandler(async (event) => {
-  return await queryCollection(event, 'blogs').order('modified', 'DESC').all()
+  return queryCollection(event, 'blogs')
+    .where('published', '=', true)
+    .where('draft', '=', false)
+    .order('modified', 'DESC')
+    .all()
 })

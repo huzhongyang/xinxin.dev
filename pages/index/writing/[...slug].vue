@@ -1,13 +1,11 @@
 <script lang="ts" setup>
+import type { BlogsCollectionItem } from '@nuxt/content'
 import TableOfContents from '~/components/writing/TableOfContens.vue'
 
-const route = useRoute()
-const { data: page } = await useAsyncData(route.path, () => {
-  return queryCollection('blogs').path(route.path).first()
-})
+const props = defineProps<{ article?: Pick<BlogsCollectionItem, 'body' | 'title'> }>()
 
 const showTableOfContents = computed(() => {
-  const tocLinks = page.value?.body.toc?.links
+  const tocLinks = props.article?.body.toc?.links
   return tocLinks && tocLinks.length > 0
 })
 
@@ -15,11 +13,11 @@ const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
 </script>
 
 <template>
-  <section v-if="page" ref="postContainerRef">
+  <section v-if="article" ref="postContainerRef">
     <client-only>
-      <ContentRenderer :value="page" />
+      <ContentRenderer :value="article" />
       <TableOfContents
-        v-if="showTableOfContents" :toc="page.body.toc"
+        v-if="showTableOfContents" class="toc" :toc="article.body.toc"
         :post-container="postContainerRef"
         pos="fixed top-1/2 right-0"
         transform="translate-y--1/2 translate-x--1/5"
@@ -28,4 +26,15 @@ const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
       />
     </client-only>
   </section>
+  <p v-else role="status">
+    文章不存在或尚未发布。
+  </p>
 </template>
+
+<style scoped>
+@media (max-width: 1399px) {
+  .toc {
+    display: none;
+  }
+}
+</style>

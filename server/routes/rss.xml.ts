@@ -4,7 +4,7 @@ import { constants } from '~/utils/constants'
 
 export default defineEventHandler(async (event) => {
   const blogs = await getAllPosts(event)
-  const lastUpdate = blogs.length ? new Date(blogs[0].created) : new Date()
+  const lastUpdate = blogs.length ? new Date(blogs[0].modified) : new Date()
 
   const feed = new Feed({
     title: '我的写作博客',
