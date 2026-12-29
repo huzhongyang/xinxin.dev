@@ -9,11 +9,11 @@ export default defineNuxtConfig({
     },
   },
   modules: [
-    "@unocss/nuxt",
-    "@nuxthub/core",
-    "@nuxt/content",
-    "@nuxtjs/google-fonts",
-    "@nuxt/image",
+    '@unocss/nuxt',
+    '@nuxthub/core',
+    '@nuxt/content',
+    '@nuxtjs/google-fonts',
+    '@nuxt/image',
   ],
   content: {
     build: {
@@ -22,11 +22,11 @@ export default defineNuxtConfig({
           // Theme used in all color schemes.
           theme: {
             // Default theme (same as single string)
-            default: "github-light",
+            default: 'github-light',
             // Theme used if `html.dark`
-            dark: "github-dark",
+            dark: 'github-dark',
             // Theme used if `html.sepia`
-            sepia: "monokai",
+            sepia: 'monokai',
           },
         },
       },
@@ -34,10 +34,10 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
   hub: {},
-  compatibilityDate: "latest",
+  compatibilityDate: 'latest',
   runtimeConfig: {
     public: {
-      showProgressPage: process.env.SHOW_PROGRESS_PAGE === "true" || false,
+      showProgressPage: process.env.SHOW_PROGRESS_PAGE === 'true' || false,
     },
   },
-});
+})

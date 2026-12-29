@@ -10,7 +10,6 @@ const { data: notes } = await useFetch('/api/getAllPosts', {
   key: 'home-notes',
   lazy: true,
   transform: posts => posts
-    .filter(post => 'published' in post && post.published === true && 'draft' in post && post.draft === false)
     .slice(0, 2)
     .map(({ path, title }) => ({ path, title })),
 })
@@ -43,26 +42,25 @@ const { data: notes } = await useFetch('/api/getAllPosts', {
 
 <style scoped>
 .home-page {
-  --accent: #b64b30;
-  --hover: #8e321f;
-  --label: #fff;
-  --muted: #555954;
-  --line: #deded8;
+  color-scheme: light dark;
+  --accent: light-dark(#b64b30, #ed8a6e);
+  --hover: light-dark(#8e321f, #ffb39d);
+  --label: light-dark(#fff, #111210);
+  --muted: light-dark(#555954, #b6b7b2);
+  --line: light-dark(#deded8, #383a36);
   min-height: 100%;
   padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 6vw, 6rem);
-  color: #171717;
-  background: #fbfbf9;
+  color: light-dark(#171717, #f5f5f2);
+  background: light-dark(#fbfbf9, #111210);
   font-family: system-ui, sans-serif;
 }
 
 :global(.dark .home-page) {
-  --accent: #ed8a6e;
-  --hover: #ffb39d;
-  --label: #111210;
-  --muted: #b6b7b2;
-  --line: #383a36;
-  color: #f5f5f2;
-  background: #111210;
+  color-scheme: dark;
+}
+
+:global(.light .home-page) {
+  color-scheme: light;
 }
 
 .intro,

@@ -9,8 +9,8 @@ modified: 2024-11-13 23:51:43
 author: zy
 tags:
   - 算法
-category: 
-aliases: 
+category:
+aliases:
 stick: false
 ---
 
@@ -19,17 +19,15 @@ stick: false
 <img src="/posts/test.awebp" alt="排序对比" style="zoom:100%;" />
 <img src="/images/avatar.png" alt="排序对比" />
 
-> * n: 数据规模. k: 桶的个数. In-place: 占用常数内存, 不占用额外内存. Out-place: 占用额外的内存.
->
-> * 稳定性
+> - n: 数据规模. k: 桶的个数. In-place: 占用常数内存, 不占用额外内存. Out-place: 占用额外的内存.
+> - 稳定性
 >
 >   如果 a 原本在 b 前面, 且 a=b. 排序后 a 仍然在 b 前面. 即为稳定
 >
->   ​								  a 有可能出现在 b 后面. 即为不稳定
+>   a 有可能出现在 b 后面. 即为不稳定
 >
-> * 内排序: 所有操作在内存中完成.
->
-> * 外排序: 数据放在磁盘中, 排序通过磁盘和内存的数据交互进行.
+> - 内排序: 所有操作在内存中完成.
+> - 外排序: 数据放在磁盘中, 排序通过磁盘和内存的数据交互进行.
 
 ## 冒泡排序 Bubble Sort
 
@@ -40,14 +38,14 @@ stick: false
 
 ```ts
 function bubbleSort(arr: number[]): number[] {
-    for (let i = 0, len = arr.length; i < len; i++) {
-        for (let j = 0; j < len - 1 - i; j++) {
-            if (arr[j] > arr[j + 1]) {
-                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
-            }
-        }
+  for (let i = 0, len = arr.length; i < len; i++) {
+    for (let j = 0; j < len - 1 - i; j++) {
+      if (arr[j] > arr[j + 1]) {
+        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
+      }
     }
-    return arr
+  }
+  return arr
 }
 
 const arr = [3, 44, 38, 5, 47, 15, 36, 26, 27, 2, 46, 4, 19, 50, 48]
@@ -62,19 +60,19 @@ console.log(bubbleSort(arr))
 
 ```ts
 function bubbleSort2(arr: number[]): number[] {
-    let done: boolean
-    const len = arr.length
-    for (let i = 0; i < len - 1; i++) {
-        done = true
-        for (let j = 0; j < len - 1 - i; j++) {
-            if (arr[j] > arr[j + 1]) {
-                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
-                done = false
-            }
-        }
-        if (done) return arr
+  let done: boolean
+  const len = arr.length
+  for (let i = 0; i < len - 1; i++) {
+    done = true
+    for (let j = 0; j < len - 1 - i; j++) {
+      if (arr[j] > arr[j + 1]) {
+        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
+        done = false
+      }
     }
-    return arr
+    if (done) return arr
+  }
+  return arr
 }
 
 const arr2 = [3, 44, 38, 5, 47, 15, 36, 26, 27, 2, 46, 4, 19, 50, 48]
@@ -87,16 +85,16 @@ console.log(bubbleSort2(arr2))
 
 ```ts
 function selectionSotr(arr: number[]): number[] {
-    for (let i = 0, len = arr.length; i < len - 1; i++) {
-        let min = i
-        for (let j = i + 1; j < len; j++) {
-            if (arr[min] > arr[j]) {
-                min = j
-            }
-        }
-        [arr[i], arr[min]] = [arr[min], arr[i]]
+  for (let i = 0, len = arr.length; i < len - 1; i++) {
+    let min = i
+    for (let j = i + 1; j < len; j++) {
+      if (arr[min] > arr[j]) {
+        min = j
+      }
     }
-    return arr
+    [arr[i], arr[min]] = [arr[min], arr[i]]
+  }
+  return arr
 }
 
 const arr3 = [3, 44, 38, 5, 47, 15, 36, 26, 27, 2, 46, 4, 19, 50, 48]
@@ -109,16 +107,16 @@ console.log(selectionSotr(arr3))
 
 ```ts
 function insertionSort(arr: number[]): number[] {
-    for (let i = 1, len = arr.length; i < len; i++) {
-        let preIndex = i - 1
-        const current = arr[i]
-        while (preIndex >= 0 && arr[preIndex] > current) {
-            arr[preIndex + 1] = arr[preIndex]
-            preIndex -= 1
-        }
-        arr[preIndex + 1] = current
+  for (let i = 1, len = arr.length; i < len; i++) {
+    let preIndex = i - 1
+    const current = arr[i]
+    while (preIndex >= 0 && arr[preIndex] > current) {
+      arr[preIndex + 1] = arr[preIndex]
+      preIndex -= 1
     }
-    return arr
+    arr[preIndex + 1] = current
+  }
+  return arr
 }
 
 const arr4 = [3, 44, 38, 5, 47, 15, 36, 26, 27, 2, 46, 4, 19, 50, 48]
@@ -135,13 +133,14 @@ console.log(insertionSort(arr4))
 
 ```ts
 function quickSort(arr: number[]): number[] {
-    if (arr.length < 2) return arr
-    const target = arr[0]
-    const left = [], right = []
-    for (let i = 1, len = arr.length; i < len; i++) {
-        arr[i] > target ? right.push(arr[i]) : left.push(arr[i])
-    }
-    return quickSort(left).concat(target, quickSort(right))
+  if (arr.length < 2) return arr
+  const target = arr[0]
+  const left = []
+  const right = []
+  for (let i = 1, len = arr.length; i < len; i++) {
+    arr[i] > target ? right.push(arr[i]) : left.push(arr[i])
+  }
+  return quickSort(left).concat(target, quickSort(right))
 }
 
 const arr4 = [3, 44, 38, 5, 47, 15, 36, 26, 27, 2, 46, 4, 19, 50, 48]
