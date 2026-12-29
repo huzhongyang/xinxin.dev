@@ -6,12 +6,16 @@ import TheResumeTop from '~/components/leftSide/TheResumeTop.vue'
 
 <template>
   <div px-8px py-10px>
-    <TheResumeTop mb-2 />
+    <TheResumeTop class="desktop-only" mb-2 />
     <TheMenu />
-    <TheOnlineLink border-t="~ bg-base" mt-6 pt-6 />
+    <TheOnlineLink class="desktop-only" border-t="~ bg-base" mt-6 pt-6 />
   </div>
 </template>
 
 <style scoped>
-
+@media (max-width: 720px) {
+  .desktop-only {
+    display: none;
+  }
+}
 </style>

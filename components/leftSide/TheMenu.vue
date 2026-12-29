@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { MenusPath } from '~/types'
 import { useRoute } from '#app'
 import { computed } from 'vue'
-import { menuRouter, type MenusPath } from '~/types'
+import { menuRouter } from '~/types'
 
 const route = useRoute()
 const curPath = computed(() => route.path as MenusPath)
@@ -22,7 +23,7 @@ function matchMenuPath(path: string, menuPath: string) {
       :to="menu.path"
       class="menu-link"
       grid="~ rows-1 cols-[1rem_1fr] items-center gap-3"
-      my-2 p-2 duration-400
+      my-2 p-2
       border="rounded-2xl"
       hover:shadow="~ rounded-2xl"
       :class="[matchMenuPath(curPath, menu.path) ? 'cur-path' : 'hover:menu-hover-bg']"
@@ -43,17 +44,12 @@ function matchMenuPath(path: string, menuPath: string) {
   .menu-list {
     display: flex;
     gap: 0.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .menu-list::-webkit-scrollbar {
-    display: none;
   }
 
   .menu-link {
     flex: 0 0 auto;
-    margin-block: 0.5rem;
+    margin-block: 0;
+    min-height: 44px;
   }
 }
 </style>

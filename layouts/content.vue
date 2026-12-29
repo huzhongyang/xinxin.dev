@@ -1,9 +1,16 @@
+<script setup lang="ts">
+import TheOnlineLink from '~/components/leftSide/TheOnlineLink.vue'
+</script>
+
 <template>
   <div class="site-layout">
     <aside class="site-sidebar">
       <slot name="left" />
     </aside>
     <slot name="right" />
+    <footer>
+      <TheOnlineLink />
+    </footer>
   </div>
 </template>
 
@@ -19,7 +26,16 @@
   border-right: 1px solid rgb(156 163 175 / 0.6);
 }
 
+footer {
+  display: none;
+}
+
 @media (max-width: 720px) {
+  footer {
+    display: block;
+    padding: 1rem;
+  }
+
   .site-layout {
     display: block;
   }
