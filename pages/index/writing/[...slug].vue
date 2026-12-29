@@ -10,6 +10,38 @@ const showTableOfContents = computed(() => {
 })
 
 const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
+const route = useRoute()
+
+watchPostEffect((onCleanup) => {
+  const container = postContainerRef.value
+  const hash = route.hash
+  if (!container || !props.article?.body || !hash)
+    return
+
+  let frame = 0
+  const observer = new MutationObserver(scheduleScroll)
+
+  function scheduleScroll() {
+    cancelAnimationFrame(frame)
+    const target = document.getElementById(hash.slice(1))
+    if (!target || !container?.contains(target))
+      return
+
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        observer.disconnect()
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    })
+  }
+
+  observer.observe(container, { childList: true, subtree: true })
+  scheduleScroll()
+  onCleanup(() => {
+    cancelAnimationFrame(frame)
+    observer.disconnect()
+  })
+})
 </script>
 
 <template>
