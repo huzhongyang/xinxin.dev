@@ -1,3 +1,3 @@
 export const constants = {
-  blogUrl: 'https://blog-huzhongyang.nuxt.dev',
-}
+  blogUrl: "https://0x7a79.com",
+};
