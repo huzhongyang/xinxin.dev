@@ -2,7 +2,12 @@ import process from 'node:process'
 import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
-  ssr: false,
+  ssr: true,
+  nitro: {
+    prerender: {
+      routes: ['/', '/rss.xml'],
+    },
+  },
   modules: [
     "@unocss/nuxt",
     "@nuxthub/core",
