@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useHead } from '#app'
 import PostList from '~/components/writing/PostList.vue'
 
 const route = useRoute()
 const path = computed(() => route.path.replace(/\/$/, ''))
 const { data: posts, error } = await useFetch('/api/getAllPosts')
 const article = computed(() => posts.value?.find(post => post.path === path.value))
+
+useHead({
+  title: () => `${article.value?.title ?? '文章列表'} · 0x7A79`,
+})
 </script>
 
 <template>
