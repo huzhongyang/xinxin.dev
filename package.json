@@ -1,57 +1,68 @@
 {
   "name": "nuxt-app",
-  "type": "module",
   "private": true,
+  "workspaces": {
+    "catalog": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+      "vite-plus": "^0.2.4"
+    }
+  },
+  "type": "module",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "tz": "npx taze major -w && pnpm i"
+    "lint": "vp lint .",
+    "lint:fix": "vp lint . --fix",
+    "tz": "bunx taze major -w && bun install",
+    "typecheck": "nuxt prepare && tsc --noEmit && node -e \"require('vue-tsc').run(require.resolve('typescript-vue/lib/tsc'))\" vue-tsc --noEmit",
+    "prepare": "vp config --no-agent"
   },
   "dependencies": {
-    "@antfu/utils": "^9.3.0",
-    "@nuxt/content": "^3.7.1",
-    "@nuxt/image": "^1.11.0",
-    "@nuxthub/core": "^0.9.0",
+    "@nuxt/content": "^3.15.0",
+    "@nuxt/image": "^2.0.0",
+    "@nuxthub/core": "^0.10.7",
     "@nuxtjs/google-fonts": "^3.2.0",
-    "@unocss/reset": "^66.5.2",
-    "better-sqlite3": "^12.4.1",
-    "esbuild": "^0.25.10",
-    "feed": "^5.1.0",
-    "ipad-cursor": "^0.5.2",
-    "nuxt": "^4.1.3",
-    "typed.js": "^2.1.0",
-    "ufo": "^1.6.1",
-    "vue": "^3.5.22",
-    "vue-router": "^4.5.1"
+    "@unocss/reset": "^66.7.5",
+    "better-sqlite3": "^12.11.1",
+    "esbuild": "^0.28.1",
+    "feed": "^6.0.0",
+    "nuxt": "^4.4.8",
+    "ufo": "^1.6.4",
+    "vue": "^3.5.39",
+    "vue-router": "^5.1.0"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^5.4.1",
-    "@iconify/json": "^2.2.392",
-    "@unocss/eslint-plugin": "^66.5.2",
-    "@unocss/nuxt": "^66.5.2",
-    "eslint": "^9.37.0",
-    "eslint-plugin-format": "^1.0.2",
-    "sass": "^1.93.2",
-    "sharp": "^0.34.4",
-    "typescript": "^5.9.3",
-    "unocss": "^66.5.2",
-    "wrangler": "^4.42.0"
+    "@iconify/json": "^2.2.498",
+    "@unocss/nuxt": "^66.7.5",
+    "oxfmt": "0.57.0",
+    "oxlint": "1.72.0",
+    "sass": "^1.101.0",
+    "sharp": "^0.35.3",
+    "typescript": "^7.0.2",
+    "typescript-vue": "npm:typescript@^6.0.0",
+    "unocss": "^66.7.5",
+    "vite-plus": "^0.2.4",
+    "vitest": "^4.1.0",
+    "vue-tsc": "^3.3.0",
+    "wrangler": "^4.110.0"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@parcel/watcher",
-      "better-sqlite3",
-      "esbuild",
-      "sharp",
-      "unrs-resolver",
-      "vue-demi",
-      "workerd"
-    ]
+  "overrides": {
+    "vite": "catalog:"
   },
-  "packageManager": "pnpm@10.18.1"
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.x",
+      "onFail": "error"
+    }
+  },
+  "trustedDependencies": [
+    "better-sqlite3",
+    "esbuild",
+    "sharp",
+    "workerd"
+  ]
 }
