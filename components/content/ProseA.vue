@@ -17,11 +17,9 @@ const props = defineProps({
 </script>
 
 <template>
-  <div>
-    <NuxtLink :href="props.href" :target="props.target">
-      <slot />
-    </NuxtLink>
-  </div>
+  <NuxtLink :href="props.href" :target="props.target">
+    <slot />
+  </NuxtLink>
 </template>
 
 <style lang="scss">
