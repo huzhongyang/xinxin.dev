@@ -1,8 +1,8 @@
-import process from 'node:process'
 import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   ssr: true,
+  css: ['@unocss/reset/tailwind.css', '~/styles/var.css'],
   nitro: {
     prerender: {
       routes: ['/', '/rss.xml'],
@@ -35,9 +35,4 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   hub: {},
   compatibilityDate: 'latest',
-  runtimeConfig: {
-    public: {
-      showProgressPage: process.env.SHOW_PROGRESS_PAGE === 'true' || false,
-    },
-  },
 })
