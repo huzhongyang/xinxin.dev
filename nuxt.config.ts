@@ -56,13 +56,7 @@ export default defineNuxtConfig({
       routes: ['/', '/rss.xml'],
     },
   },
-  modules: [
-    '@unocss/nuxt',
-    '@nuxthub/core',
-    '@nuxt/content',
-    '@nuxtjs/google-fonts',
-    '@nuxt/image',
-  ],
+  modules: ['@unocss/nuxt', '@nuxthub/core', '@nuxt/content', '@nuxt/fonts', '@nuxt/image'],
   content: {
     build: {
       markdown: {
