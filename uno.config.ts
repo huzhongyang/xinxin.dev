@@ -32,7 +32,7 @@ export default defineConfig({
     'font-base': 'font-mono',
     'border-base': 'border-gray-300/60 dark:border-gray-600/60',
     'bg-base': 'bg-gray-100/40 dark:bg-gray-800/40',
-    'menu-hover-bg': 'bg-[rgb(230,231,235)]/100 dark:bg-[rgb(230,231,235)]/100',
+    'menu-hover-bg': 'bg-[rgb(230,231,235)]/100 dark:bg-gray-700',
 
     // markdown typography
     'typography-h1': 'text-4xl leading-tight font-bold tracking-tight my-6',

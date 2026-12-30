@@ -2,6 +2,35 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   ssr: true,
+  app: {
+    head: {
+      meta: [{ name: 'color-scheme', content: 'light dark' }],
+      script: [
+        {
+          tagPriority: 'critical',
+          innerHTML: `(() => {
+            const root = document.documentElement
+            const system = matchMedia('(prefers-color-scheme: dark)')
+            let preference = 'system'
+            try { preference = localStorage.getItem('theme') || preference } catch {}
+            function apply(value) {
+              preference = value === 'light' || value === 'dark' ? value : 'system'
+              root.dataset.theme = preference
+              const dark = preference === 'system' ? system.matches : preference === 'dark'
+              root.classList.toggle('dark', dark)
+              root.classList.toggle('light', !dark)
+            }
+            apply(preference)
+            system.addEventListener('change', () => apply(preference))
+            window.addEventListener('theme-change', event => {
+              apply(event.detail)
+              try { localStorage.setItem('theme', preference) } catch {}
+            })
+          })()`,
+        },
+      ],
+    },
+  },
   css: ['@unocss/reset/tailwind.css', '~/styles/var.css'],
   nitro: {
     prerender: {

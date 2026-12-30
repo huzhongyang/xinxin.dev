@@ -45,7 +45,6 @@ const { data: notes } = await useFetch('/api/getAllPosts', {
 
 <style scoped>
 .home-page {
-  color-scheme: light dark;
   --accent: light-dark(#b64b30, #ed8a6e);
   --hover: light-dark(#8e321f, #ffb39d);
   --label: light-dark(#fff, #111210);
@@ -53,17 +52,7 @@ const { data: notes } = await useFetch('/api/getAllPosts', {
   --line: light-dark(#deded8, #383a36);
   min-height: 100%;
   padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 6vw, 6rem);
-  color: light-dark(#171717, #f5f5f2);
-  background: light-dark(#fbfbf9, #111210);
   font-family: system-ui, sans-serif;
-}
-
-:global(.dark .home-page) {
-  color-scheme: dark;
-}
-
-:global(.light .home-page) {
-  color-scheme: light;
 }
 
 .intro,
