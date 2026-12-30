@@ -40,6 +40,7 @@ export default defineNuxtConfig({
       nodeCompat: true,
       wrangler: {
         name: 'blog',
+        compatibility_flags: ['nodejs_compat'],
         d1_databases:
           process.env.CF_PAGES_BRANCH === 'main'
             ? [
