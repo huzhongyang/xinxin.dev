@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { MenusPath } from '~/types'
-import { useRoute } from '#app'
 import { computed } from 'vue'
+
+import { useRoute } from '#app'
+import type { MenusPath } from '~/types'
 import { menuRouter } from '~/types'
 
 const route = useRoute()
@@ -19,16 +20,23 @@ function matchMenuPath(path: string, menuPath: string) {
 <template>
   <nav class="menu-list" aria-label="主导航">
     <NuxtLink
-      v-for="menu in menuRouter" :key="menu.name"
+      v-for="menu in menuRouter"
+      :key="menu.name"
       :to="menu.path"
       class="menu-link"
       grid="~ rows-1 cols-[1rem_1fr] items-center gap-3"
-      my-2 p-2
+      my-2
+      p-2
       border="rounded-2xl"
       hover:shadow="~ rounded-2xl"
       :class="[matchMenuPath(curPath, menu.path) ? 'cur-path' : 'hover:menu-hover-bg']"
     >
-      <div h-4 w-4 :class="[menu.icon, matchMenuPath(curPath, menu.path) ? 'bg-white' : '']" aria-hidden="true" />
+      <div
+        h-4
+        w-4
+        :class="[menu.icon, matchMenuPath(curPath, menu.path) ? 'bg-white' : '']"
+        aria-hidden="true"
+      />
       <span>{{ menu.name }}</span>
     </NuxtLink>
   </nav>

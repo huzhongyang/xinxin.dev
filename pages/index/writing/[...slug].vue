@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { BlogsCollectionItem } from '@nuxt/content'
+
 import TableOfContents from '~/components/writing/TableOfContens.vue'
 
 const props = defineProps<{ article?: Pick<BlogsCollectionItem, 'body' | 'title'> }>()
@@ -12,11 +13,10 @@ const showTableOfContents = computed(() => {
 const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
 const route = useRoute()
 
-watchPostEffect((onCleanup) => {
+watchPostEffect(onCleanup => {
   const container = postContainerRef.value
   const hash = route.hash
-  if (!container || !props.article?.body || !hash)
-    return
+  if (!container || !props.article?.body || !hash) return
 
   let frame = 0
   const observer = new MutationObserver(scheduleScroll)
@@ -24,8 +24,7 @@ watchPostEffect((onCleanup) => {
   function scheduleScroll() {
     cancelAnimationFrame(frame)
     const target = document.getElementById(hash.slice(1))
-    if (!target || !container?.contains(target))
-      return
+    if (!target || !container?.contains(target)) return
 
     frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
@@ -49,7 +48,9 @@ watchPostEffect((onCleanup) => {
     <client-only>
       <ContentRenderer class="markdown-body" :value="article" />
       <TableOfContents
-        v-if="showTableOfContents" class="toc" :toc="article.body.toc"
+        v-if="showTableOfContents"
+        class="toc"
+        :toc="article.body.toc"
         :post-container="postContainerRef"
         pos="fixed top-1/2 right-0"
         transform="translate-y--1/2 translate-x--1/5"
@@ -58,9 +59,7 @@ watchPostEffect((onCleanup) => {
       />
     </client-only>
   </section>
-  <p v-else role="status">
-    文章不存在或尚未发布。
-  </p>
+  <p v-else role="status">文章不存在或尚未发布。</p>
 </template>
 
 <style scoped>

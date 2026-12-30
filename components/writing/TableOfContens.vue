@@ -11,7 +11,7 @@ const currentTitleId = ref<string | null>(null)
 
 const ob = new IntersectionObserver(
   (entries, _) => {
-    entries.forEach((entry) => {
+    entries.forEach(entry => {
       if (!entry.isIntersecting) return
       currentTitleId.value = entry.target.id
     })
@@ -28,7 +28,7 @@ onMounted(async () => {
   if (!props.postContainer) return
   const headings = props.postContainer.querySelectorAll('h2[id], h3[id]')
   observedHeadings.value = Array.from(headings) as HTMLHeadingElement[]
-  observedHeadings.value.forEach((heading) => {
+  observedHeadings.value.forEach(heading => {
     ob.observe(heading)
   })
 })
@@ -44,12 +44,19 @@ onBeforeUnmount(() => {
       <a :href="`#${item.id}`" flex="~ nowrap items-center gap-2">
         <div
           :class="[currentTitleId === item.id ? 'bg-[#373737]' : 'bg-[#8e8787]']"
-          rounded-20px h-4px w-16px inline-block duration-800
+          rounded-20px
+          h-4px
+          w-16px
+          inline-block
+          duration-800
         />
         <span
           max-w-84px
           text="ellipsis"
-          class="hover:opacity-[1]" whitespace-nowrap duration-800 overflow-hidden
+          class="hover:opacity-[1]"
+          whitespace-nowrap
+          duration-800
+          overflow-hidden
           :class="[currentTitleId === item.id ? 'opacity-[1]' : 'opacity-[0]']"
         >
           {{ item.text }}
@@ -60,11 +67,20 @@ onBeforeUnmount(() => {
           <a :href="`#${child.id}`" flex="~ nowrap items-center gap-2">
             <div
               :class="[currentTitleId === child.id ? 'bg-[#373737]' : 'bg-[#8e8787]']"
-              mr-10px rounded-20px h-4px w-10px inline-block duration-800
+              mr-10px
+              rounded-20px
+              h-4px
+              w-10px
+              inline-block
+              duration-800
             />
             <span
-              text="ellipsis" max-w-84px
-              whitespace-nowrap duration-800 overflow-hidden :class="[currentTitleId === child.id ? 'opacity-[1]' : 'opacity-[0]']"
+              text="ellipsis"
+              max-w-84px
+              whitespace-nowrap
+              duration-800
+              overflow-hidden
+              :class="[currentTitleId === child.id ? 'opacity-[1]' : 'opacity-[0]']"
               class="hover:opacity-[1]"
             >
               {{ child.text }}

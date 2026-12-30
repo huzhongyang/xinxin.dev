@@ -7,7 +7,9 @@ const props = defineProps({
     default: '',
   },
   target: {
-    type: String as PropType<'_blank' | '_parent' | '_self' | '_top' | (string & object) | null | undefined>,
+    type: String as PropType<
+      '_blank' | '_parent' | '_self' | '_top' | (string & object) | null | undefined
+    >,
     default: undefined,
     required: false,
   },
@@ -15,10 +17,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <NuxtLink
-    :href="props.href"
-    :target="props.target"
-  >
+  <NuxtLink :href="props.href" :target="props.target">
     <slot />
   </NuxtLink>
 </template>

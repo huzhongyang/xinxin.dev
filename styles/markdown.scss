@@ -251,7 +251,11 @@
   }
 
   pre.shiki code span {
-    color: color-mix(in srgb, var(--shiki-default, currentColor) var(--token-weight), var(--ink)) !important;
+    color: color-mix(
+      in srgb,
+      var(--shiki-default, currentColor) var(--token-weight),
+      var(--ink)
+    ) !important;
   }
 
   table {

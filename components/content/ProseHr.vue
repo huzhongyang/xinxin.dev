@@ -1,3 +1,3 @@
 <template>
-  <hr my-4>
+  <hr my-4 />
 </template>

@@ -13,15 +13,11 @@ useHead({
 </script>
 
 <template>
-  <div v-if="error" role="alert">
-    文章加载失败，请刷新重试。
-  </div>
+  <div v-if="error" role="alert">文章加载失败，请刷新重试。</div>
   <div v-else class="writing" :class="{ reading: path !== '/writing' }">
     <PostList class="posts" :posts="posts ?? []" />
     <article v-if="path !== '/writing'" :key="path">
-      <NuxtLink class="back" to="/writing">
-        ← 返回文章列表
-      </NuxtLink>
+      <NuxtLink class="back" to="/writing"> ← 返回文章列表 </NuxtLink>
       <NuxtPage :article="article" />
     </article>
   </div>

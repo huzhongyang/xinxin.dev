@@ -6,8 +6,13 @@ import { onlineLinks } from '~/types'
   <div>
     <span text="12px" pl2>Online</span>
     <NuxtLink
-      v-for="online in onlineLinks" :key="online.name" :to="online.url" target="_blank" rel="noopener noreferrer"
-      my-2 p-2
+      v-for="online in onlineLinks"
+      :key="online.name"
+      :to="online.url"
+      target="_blank"
+      rel="noopener noreferrer"
+      my-2
+      p-2
       grid="~ rows-1 cols-[1rem_1fr_1rem] items-center gap-3"
       border="rounded-2xl"
       hover:shadow="~ rounded-2xl"

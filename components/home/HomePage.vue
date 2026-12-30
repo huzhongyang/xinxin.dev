@@ -3,15 +3,19 @@ import { useHead } from '#app'
 
 useHead({
   title: '0x7A79 · 合肥全栈开发者',
-  meta: [{ name: 'description', content: '主要使用 Vue 和 TypeScript，做过三维地图和车机界面，正在探索 Rust、Go 与 macOS 应用开发。' }],
+  meta: [
+    {
+      name: 'description',
+      content:
+        '主要使用 Vue 和 TypeScript，做过三维地图和车机界面，正在探索 Rust、Go 与 macOS 应用开发。',
+    },
+  ],
 })
 
 const { data: notes } = await useFetch('/api/getAllPosts', {
   key: 'home-notes',
   lazy: true,
-  transform: posts => posts
-    .slice(0, 2)
-    .map(({ path, title }) => ({ path, title })),
+  transform: posts => posts.slice(0, 2).map(({ path, title }) => ({ path, title })),
 })
 </script>
 
@@ -19,19 +23,18 @@ const { data: notes } = await useFetch('/api/getAllPosts', {
   <div class="home-page">
     <div class="intro">
       <h1>0x7A79</h1>
-      <p class="role">
-        全栈开发者 · 合肥
+      <p class="role">全栈开发者 · 合肥</p>
+      <p>
+        我主要用 Vue 和 TypeScript 开发，做过三维地图和车机界面。<br />最近在学 Rust 和 Go，也在探索
+        macOS 应用开发。
       </p>
-      <p>我主要用 Vue 和 TypeScript 开发，做过三维地图和车机界面。<br>最近在学 Rust 和 Go，也在探索 macOS 应用开发。</p>
     </div>
     <section aria-labelledby="notes-title">
       <header>
         <h2 id="notes-title">
           {{ notes?.length ? '精选笔记' : '开发笔记' }}
         </h2>
-        <NuxtLink class="button" to="/writing">
-          全部笔记
-        </NuxtLink>
+        <NuxtLink class="button" to="/writing"> 全部笔记 </NuxtLink>
       </header>
       <NuxtLink v-for="note in notes" :key="note.path" :to="note.path" class="note">
         {{ note.title }} <span aria-hidden="true">→</span>
