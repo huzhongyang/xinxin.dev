@@ -13,10 +13,20 @@ const generate = computed(
 </script>
 
 <template>
-  <h6 :id="props.id" typography-h6>
+  <h6 :id="props.id">
     <a v-if="props.id && generate" :href="`#${props.id}`">
       <slot />
     </a>
     <slot v-else />
   </h6>
 </template>
+
+<style lang="scss">
+.markdown-body {
+  h6 {
+    font-size: 1rem;
+    color: var(--muted);
+    font-style: normal;
+  }
+}
+</style>

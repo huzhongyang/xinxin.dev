@@ -67,4 +67,4 @@ article {
 }
 </style>
 
-<style lang="scss" src="~/styles/markdown.scss"></style>
+<style lang="scss" src="~/components/content/prose.scss"></style>

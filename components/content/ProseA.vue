@@ -17,7 +17,25 @@ const props = defineProps({
 </script>
 
 <template>
-  <NuxtLink :href="props.href" :target="props.target">
-    <slot />
-  </NuxtLink>
+  <div>
+    <NuxtLink :href="props.href" :target="props.target">
+      <slot />
+    </NuxtLink>
+  </div>
 </template>
+
+<style lang="scss">
+.markdown-body {
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  [data-footnote-ref],
+  [data-footnote-backref] {
+    padding-inline: 0.25em;
+    font-weight: 700;
+  }
+}
+</style>

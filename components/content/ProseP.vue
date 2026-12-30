@@ -1,5 +1,5 @@
 <template>
-  <p>
+  <p leading-inherit>
     <slot />
   </p>
 </template>
