@@ -1,35 +1,17 @@
 <script setup lang="ts">
 import ImageComponent from '#build/mdc-image-component.mjs'
 
-const props = defineProps({
-  src: {
-    type: String,
-    default: '',
-  },
-  alt: {
-    type: String,
-    default: '',
-  },
-  width: {
-    type: [String, Number],
-    default: undefined,
-  },
-  height: {
-    type: [String, Number],
-    default: undefined,
-  },
-})
+defineProps<{
+  src: string
+  alt?: string
+  width?: string | number
+  height?: string | number
+}>()
 </script>
 
 <template>
-  <div flex="~ justify-center items-center col gap-1" py-2>
-    <component
-      :is="ImageComponent"
-      border="1px gray/20 rounded-2xl"
-      :src="src"
-      :alt="props.alt"
-      w-full
-    />
-    <span v-show="props.alt" text="xs #6a7282">{{ alt }}</span>
-  </div>
+  <span class="post-image">
+    <component :is="ImageComponent" :src="src" :alt="alt || ''" :width="width" :height="height" />
+    <span v-if="alt" aria-hidden="true">{{ alt }}</span>
+  </span>
 </template>

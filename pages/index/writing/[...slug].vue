@@ -47,14 +47,14 @@ watchPostEffect((onCleanup) => {
 <template>
   <section v-if="article" ref="postContainerRef">
     <client-only>
-      <ContentRenderer :value="article" />
+      <ContentRenderer class="markdown-body" :value="article" />
       <TableOfContents
         v-if="showTableOfContents" class="toc" :toc="article.body.toc"
         :post-container="postContainerRef"
         pos="fixed top-1/2 right-0"
         transform="translate-y--1/2 translate-x--1/5"
         text="gray-500 text-sm"
-        opacity-80 w-120px
+        w-120px
       />
     </client-only>
   </section>

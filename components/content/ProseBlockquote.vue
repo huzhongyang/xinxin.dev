@@ -1,5 +1,5 @@
 <template>
-  <p typography-blockquote>
+  <blockquote>
     <slot />
-  </p>
+  </blockquote>
 </template>

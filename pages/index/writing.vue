@@ -47,13 +47,6 @@ article {
   margin-bottom: 16px;
 }
 
-article :deep(pre),
-article :deep(table) {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
 @media (min-width: 1100px) {
   .reading {
     display: grid;
@@ -77,3 +70,5 @@ article :deep(table) {
   }
 }
 </style>
+
+<style lang="scss" src="~/styles/markdown.scss"></style>
