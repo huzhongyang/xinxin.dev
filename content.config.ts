@@ -2,7 +2,7 @@ import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
 export default defineContentConfig({
   collections: {
-    blogs: defineCollection({
+    writing: defineCollection({
       type: 'page',
       source: 'writing/sort.md',
       schema: z.object({

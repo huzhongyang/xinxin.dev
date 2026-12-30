@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import type { BlogsCollectionItem } from '@nuxt/content'
+import type { WritingCollectionItem } from '@nuxt/content'
 
 import TableOfContents from '~/components/writing/TableOfContens.vue'
 
-const props = defineProps<{ article?: Pick<BlogsCollectionItem, 'body' | 'title'> }>()
+const props = defineProps<{ article?: Pick<WritingCollectionItem, 'body' | 'title'> }>()
 
 const showTableOfContents = computed(() => {
   const tocLinks = props.article?.body.toc?.links

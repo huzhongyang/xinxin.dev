@@ -1,3 +1,4 @@
+import { useNuxt } from '@nuxt/kit'
 import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
@@ -33,6 +34,24 @@ export default defineNuxtConfig({
   },
   css: ['@unocss/reset/tailwind.css', '~/styles/var.css'],
   nitro: {
+    preset: 'cloudflare_pages',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+      wrangler: {
+        name: 'blog',
+        d1_databases:
+          process.env.CF_PAGES_BRANCH === 'main'
+            ? [
+                {
+                  binding: 'DB',
+                  database_name: 'blog',
+                  database_id: '5039a396-4435-42c7-9f40-561e47984793',
+                },
+              ]
+            : [],
+      },
+    },
     prerender: {
       routes: ['/', '/rss.xml'],
     },
@@ -59,6 +78,21 @@ export default defineNuxtConfig({
           },
         },
       },
+    },
+  },
+  hooks: {
+    'modules:done': () => {
+      const template = useNuxt().options.build.templates.find(
+        item => item.filename === 'content/manifest.ts',
+      )
+      const collections = template?.options?.manifest?.collections as
+        | { name: string; tableName: string }[]
+        | undefined
+      const info = collections?.find(collection => collection.name === 'info')
+      if (!info || collections?.some(collection => collection.tableName === '_content_blogs')) {
+        throw new Error('Cannot isolate Nuxt Content from legacy D1 tables')
+      }
+      info.tableName = '_content_writing_info'
     },
   },
   devtools: { enabled: true },
