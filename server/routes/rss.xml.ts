@@ -1,10 +1,11 @@
 import { Feed } from 'feed'
+
 import getAllPosts from '~/server/api/getAllPosts'
 import { constants } from '~/utils/constants'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async event => {
   const blogs = await getAllPosts(event)
-  const lastUpdate = blogs.length ? new Date(blogs[0].modified) : new Date()
+  const lastUpdate = new Date(blogs[0]?.modified ?? Date.now())
 
   const feed = new Feed({
     title: '我的写作博客',
@@ -12,8 +13,8 @@ export default defineEventHandler(async (event) => {
     id: constants.blogUrl,
     link: `${constants.blogUrl}/writing`,
     language: 'zh', // 语言设置为中文
-    favicon: `${constants.blogUrl}/favicon.ico`,
-    copyright: '版权所有 2025, zyH',
+    favicon: `${constants.blogUrl}/icons/favicon.ico`,
+    copyright: `版权所有 ${new Date().getFullYear()}, zyH`,
     updated: lastUpdate,
     generator: 'Nuxt RSS Generator',
     feedLinks: {
