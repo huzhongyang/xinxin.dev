@@ -16,6 +16,8 @@
     "postinstall": "nuxt prepare",
     "lint": "vp lint .",
     "lint:fix": "vp lint . --fix",
+    "smoke:release": "node scripts/smoke-release.mjs",
+    "test:smoke": "node --test scripts/smoke-release.test.mjs",
     "tz": "bunx taze major -w && bun install",
     "typecheck": "nuxt prepare && tsc --noEmit && node -e \"require('vue-tsc').run(require.resolve('typescript-vue/lib/tsc'))\" vue-tsc --noEmit",
     "prepare": "vp config --no-agent"
