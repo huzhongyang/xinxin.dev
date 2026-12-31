@@ -9,6 +9,8 @@ const props = defineProps<{
 }>()
 
 function copyClicked() {
+  if (!import.meta.client || !navigator?.clipboard) return
+
   navigator.clipboard.writeText(props.code ?? '')
 }
 </script>

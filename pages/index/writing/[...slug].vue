@@ -14,6 +14,8 @@ const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
 const route = useRoute()
 
 watchPostEffect(onCleanup => {
+  if (!import.meta.client) return
+
   const container = postContainerRef.value
   const hash = route.hash
   if (!container || !props.article?.body || !hash) return
@@ -45,8 +47,8 @@ watchPostEffect(onCleanup => {
 
 <template>
   <section v-if="article" ref="postContainerRef">
+    <ContentRenderer class="markdown-body" :value="article" />
     <client-only>
-      <ContentRenderer class="markdown-body" :value="article" />
       <TableOfContents
         v-if="showTableOfContents"
         class="toc"
