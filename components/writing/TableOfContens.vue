@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 <template>
   <ul>
     <li v-for="item in props.toc?.links" :key="item.id" text="12px #8e8787">
-      <a :href="`#${item.id}`" flex="~ nowrap items-center gap-2">
+      <a :href="`#${item.id}`" class="h-5" flex="~ nowrap items-center gap-2">
         <div
           :class="[currentTitleId === item.id ? 'bg-[#373737]' : 'bg-[#8e8787]']"
           rounded-20px
@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
       </a>
       <ul v-if="item.children">
         <li v-for="child in item.children" :key="child.id">
-          <a :href="`#${child.id}`" flex="~ nowrap items-center gap-2">
+          <a :href="`#${child.id}`" class="h-5" flex="~ nowrap items-center gap-2">
             <div
               :class="[currentTitleId === child.id ? 'bg-[#373737]' : 'bg-[#8e8787]']"
               mr-10px

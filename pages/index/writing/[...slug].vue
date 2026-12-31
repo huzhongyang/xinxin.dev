@@ -3,7 +3,10 @@ import type { WritingCollectionItem } from '@nuxt/content'
 
 import TableOfContents from '~/components/writing/TableOfContens.vue'
 
-const props = defineProps<{ article?: Pick<WritingCollectionItem, 'body' | 'title'> }>()
+const props = defineProps<{
+  article?: Pick<WritingCollectionItem, 'body' | 'title'>
+  pending?: boolean
+}>()
 
 const showTableOfContents = computed(() => {
   const tocLinks = props.article?.body.toc?.links
@@ -59,9 +62,29 @@ watchPostEffect(onCleanup => {
         text="gray-500 text-sm"
         w-120px
       />
+      <template #fallback>
+        <ul
+          v-if="showTableOfContents"
+          class="toc toc-placeholder"
+          pos="fixed top-1/2 right-0"
+          transform="translate-y--1/2 translate-x--1/5"
+          text="gray-500 text-sm"
+          w-120px
+          aria-hidden="true"
+        >
+          <li v-for="item in article.body.toc?.links" :key="item.id">
+            <span class="block h-5" />
+            <ul v-if="item.children">
+              <li v-for="child in item.children" :key="child.id">
+                <span class="block h-5" />
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </template>
     </client-only>
   </section>
-  <p v-else role="status">文章不存在或尚未发布。</p>
+  <p v-else-if="!pending" role="status">文章不存在或尚未发布。</p>
 </template>
 
 <style scoped>
@@ -69,5 +92,9 @@ watchPostEffect(onCleanup => {
   .toc {
     display: none;
   }
+}
+
+.toc-placeholder {
+  visibility: hidden;
 }
 </style>

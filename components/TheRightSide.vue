@@ -1,13 +1,6 @@
-<script setup lang="ts">
-import { useRoute } from '#app'
-
-const route = useRoute()
-</script>
-
 <template>
   <main class="site-main">
-    <HomePage v-if="route.path === '/'" />
-    <NuxtPage v-else />
+    <NuxtPage :transition="{ name: 'page', mode: 'out-in' }" />
   </main>
 </template>
 

@@ -4,6 +4,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 export default defineNuxtConfig({
   ssr: true,
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       meta: [{ name: 'color-scheme', content: 'light dark' }],
       script: [

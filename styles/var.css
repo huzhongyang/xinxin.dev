@@ -4,6 +4,10 @@
   color: light-dark(#171717, #f5f5f2);
   --bg-cur-path: #000;
   --color-cur-path: #fff;
+  --motion-duration-page: 240ms;
+  --motion-distance-page: 4px;
+  --skeleton-base: light-dark(#e8e8e3, #262824);
+  --skeleton-highlight: light-dark(#f5f5f1, #343631);
 }
 
 :root.dark {
@@ -16,4 +20,11 @@
 
 body {
   background: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-page: 0.01ms;
+    --motion-distance-page: 0;
+  }
 }

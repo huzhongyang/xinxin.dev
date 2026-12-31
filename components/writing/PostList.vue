@@ -1,7 +1,11 @@
 <script lang="ts" setup>
-defineProps<{
-  posts: { id: string; path: string; title: string; created: string }[]
-}>()
+withDefaults(
+  defineProps<{
+    posts: { id: string; path: string; title: string; created: string }[]
+    pending?: boolean
+  }>(),
+  { pending: false },
+)
 
 function rssClick() {
   window.open('/rss.xml', '_blank')
@@ -28,8 +32,14 @@ function rssClick() {
       </button>
     </div>
 
-    <div p-2 w-full overflow-auto>
-      <nuxt-link v-for="item in posts" :key="item.id" :to="item.path" w-full>
+    <div p-2 w-full overflow-auto :aria-busy="pending">
+      <div v-if="pending" role="status" aria-label="文章列表加载中">
+        <div v-for="index in 5" :key="index" class="p-2" aria-hidden="true">
+          <span class="loading-skeleton post-skeleton-title" />
+          <span class="loading-skeleton post-skeleton-date" />
+        </div>
+      </div>
+      <nuxt-link v-for="item in posts" v-else :key="item.id" :to="item.path" w-full>
         <div
           :class="[$route.path === item.path ? 'menu-hover-bg' : '', item.created ? 'gap-1' : '']"
           class="p-2 hover:menu-hover-bg"
@@ -44,3 +54,16 @@ function rssClick() {
     </div>
   </div>
 </template>
+
+<style scoped>
+.post-skeleton-title {
+  width: 75%;
+  height: 1.75rem;
+}
+
+.post-skeleton-date {
+  width: 45%;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+}
+</style>

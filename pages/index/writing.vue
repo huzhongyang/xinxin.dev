@@ -4,7 +4,18 @@ import PostList from '~/components/writing/PostList.vue'
 
 const route = useRoute()
 const path = computed(() => route.path.replace(/\/$/, ''))
-const { data: posts, error } = await useFetch('/api/getAllPosts')
+const {
+  data: posts,
+  pending,
+  status,
+  error,
+} = await useFetch('/api/getAllPosts', {
+  key: 'writing-posts',
+  lazy: true,
+})
+const isPostsPending = computed(
+  () => (pending.value || status.value === 'idle') && !posts.value?.length,
+)
 const article = computed(() => posts.value?.find(post => post.path === path.value))
 
 useHead({
@@ -15,10 +26,10 @@ useHead({
 <template>
   <div v-if="error" role="alert">文章加载失败，请刷新重试。</div>
   <div v-else class="writing" :class="{ reading: path !== '/writing' }">
-    <PostList class="posts" :posts="posts ?? []" />
+    <PostList class="posts" :posts="posts ?? []" :pending="isPostsPending" />
     <article v-if="path !== '/writing'" :key="path">
       <NuxtLink class="back" to="/writing"> ← 返回文章列表 </NuxtLink>
-      <NuxtPage :article="article" />
+      <NuxtPage :article="article" :pending="isPostsPending" :transition="false" />
     </article>
   </div>
 </template>

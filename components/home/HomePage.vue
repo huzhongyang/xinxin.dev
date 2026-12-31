@@ -12,7 +12,7 @@ useHead({
   ],
 })
 
-const { data: notes } = await useFetch('/api/getAllPosts', {
+const { data: notes, pending } = await useFetch('/api/getAllPosts', {
   key: 'home-notes',
   lazy: true,
   transform: posts => posts.slice(0, 2).map(({ path, title }) => ({ path, title })),
@@ -29,14 +29,19 @@ const { data: notes } = await useFetch('/api/getAllPosts', {
         macOS 应用开发。
       </p>
     </div>
-    <section aria-labelledby="notes-title">
+    <section aria-labelledby="notes-title" :aria-busy="pending">
       <header>
         <h2 id="notes-title">
           {{ notes?.length ? '精选笔记' : '开发笔记' }}
         </h2>
         <NuxtLink class="button" to="/writing"> 全部笔记 </NuxtLink>
       </header>
-      <NuxtLink v-for="note in notes" :key="note.path" :to="note.path" class="note">
+      <div v-if="pending && !notes?.length" role="status" aria-label="笔记加载中">
+        <span v-for="index in 2" :key="index" class="note note-skeleton" aria-hidden="true">
+          <span class="loading-skeleton" />
+        </span>
+      </div>
+      <NuxtLink v-for="note in notes" v-else :key="note.path" :to="note.path" class="note">
         {{ note.title }} <span aria-hidden="true">→</span>
       </NuxtLink>
     </section>
@@ -113,6 +118,11 @@ h2 {
 .note:hover {
   color: var(--hover);
   text-decoration: underline;
+}
+
+.note-skeleton .loading-skeleton {
+  width: min(75%, 20rem);
+  height: 1.25rem;
 }
 
 a:focus-visible {
