@@ -31,6 +31,10 @@ const showTableOfContents = computed(() => {
 
 const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
 
+function getScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
 watchPostEffect(onCleanup => {
   if (!import.meta.client) return
 
@@ -49,7 +53,9 @@ watchPostEffect(onCleanup => {
     frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         observer.disconnect()
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        target.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' })
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+        target.focus({ preventScroll: true })
       })
     })
   }
