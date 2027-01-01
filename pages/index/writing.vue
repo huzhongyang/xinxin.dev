@@ -16,10 +16,10 @@ const {
 const isPostsPending = computed(
   () => (pending.value || status.value === 'idle') && !posts.value?.length,
 )
-const article = computed(() => posts.value?.find(post => post.path === path.value))
+const currentPost = computed(() => posts.value?.find(post => post.path === path.value))
 
 useHead({
-  title: () => `${article.value?.title ?? '文章列表'} · 0x7A79`,
+  title: () => `${currentPost.value?.title ?? '文章列表'} · 0x7A79`,
 })
 </script>
 
@@ -29,7 +29,7 @@ useHead({
     <PostList class="posts" :posts="posts ?? []" :pending="isPostsPending" />
     <article v-if="path !== '/writing'" :key="path">
       <NuxtLink class="back" to="/writing"> ← 返回文章列表 </NuxtLink>
-      <NuxtPage :article="article" :pending="isPostsPending" :transition="false" />
+      <NuxtPage :transition="false" />
     </article>
   </div>
 </template>

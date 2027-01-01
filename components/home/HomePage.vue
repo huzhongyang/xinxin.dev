@@ -12,10 +12,9 @@ useHead({
   ],
 })
 
-const { data: notes, pending } = await useFetch('/api/getAllPosts', {
+const { data: notes, pending } = await useFetch('/api/getHomePosts', {
   key: 'home-notes',
   lazy: true,
-  transform: posts => posts.slice(0, 2).map(({ path, title }) => ({ path, title })),
 })
 </script>
 

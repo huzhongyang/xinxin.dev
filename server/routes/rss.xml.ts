@@ -1,10 +1,10 @@
 import { Feed } from 'feed'
 
-import getAllPosts from '~/server/api/getAllPosts'
+import { queryWritingPostList } from '~/server/utils/writingQueries'
 import { constants } from '~/utils/constants'
 
 export default defineEventHandler(async event => {
-  const blogs = await getAllPosts(event)
+  const blogs = await queryWritingPostList(event)
   const lastUpdate = new Date(blogs[0]?.modified ?? Date.now())
 
   const feed = new Feed({

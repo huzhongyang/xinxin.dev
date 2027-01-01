@@ -3,25 +3,30 @@ import type { WritingCollectionItem } from '@nuxt/content'
 
 import TableOfContents from '~/components/writing/TableOfContens.vue'
 
-const props = defineProps<{
-  article?: Pick<WritingCollectionItem, 'body' | 'title'>
-  pending?: boolean
-}>()
+const route = useRoute()
+const path = computed(() => route.path.replace(/\/$/, ''))
+const { data: article, pending } = await useFetch<Pick<
+  WritingCollectionItem,
+  'body' | 'title'
+> | null>('/api/getPost', {
+  key: computed(() => `writing-post:${path.value}`),
+  query: computed(() => ({ path: path.value })),
+  lazy: true,
+})
 
 const showTableOfContents = computed(() => {
-  const tocLinks = props.article?.body.toc?.links
+  const tocLinks = article.value?.body.toc?.links
   return tocLinks && tocLinks.length > 0
 })
 
 const postContainerRef = useTemplateRef<HTMLElement>('postContainerRef')
-const route = useRoute()
 
 watchPostEffect(onCleanup => {
   if (!import.meta.client) return
 
   const container = postContainerRef.value
   const hash = route.hash
-  if (!container || !props.article?.body || !hash) return
+  if (!container || !article.value?.body || !hash) return
 
   let frame = 0
   const observer = new MutationObserver(scheduleScroll)
