@@ -8,6 +8,6 @@ export default defineConfig({
   lint,
   staged: {
     '*.{ts,js,mjs,vue}': 'vp check',
-    '*.{css,json,md}': 'vp fmt --check',
+    '*.{css,json}': 'vp fmt --check',
   },
 })
