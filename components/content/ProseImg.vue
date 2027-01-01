@@ -6,12 +6,20 @@ defineProps<{
   alt?: string
   width?: string | number
   height?: string | number
+  loading?: 'eager' | 'lazy'
 }>()
 </script>
 
 <template>
   <span class="post-image">
-    <component :is="ImageComponent" :src="src" :alt="alt || ''" :width="width" :height="height" />
+    <component
+      :is="ImageComponent"
+      :src="src"
+      :alt="alt || ''"
+      :width="width"
+      :height="height"
+      :loading="loading"
+    />
     <span v-if="alt" aria-hidden="true">{{ alt }}</span>
   </span>
 </template>
@@ -27,7 +35,7 @@ defineProps<{
 
   img {
     max-width: 100%;
-    width: auto;
+    width: 100%;
     height: auto;
     margin: 0 auto 0.5rem;
     border-radius: 0.75rem;
