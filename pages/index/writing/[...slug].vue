@@ -1,18 +1,23 @@
 <script lang="ts" setup>
 import type { WritingCollectionItem } from '@nuxt/content'
 
+import QueryError from '~/components/writing/QueryError.vue'
 import TableOfContents from '~/components/writing/TableOfContens.vue'
 
 const route = useRoute()
 const path = computed(() => route.path.replace(/\/$/, ''))
-const { data: article, pending } = await useFetch<Pick<
-  WritingCollectionItem,
-  'body' | 'title'
-> | null>('/api/getPost', {
+const {
+  data: post,
+  pending,
+  error,
+  refresh,
+} = await useFetch<Pick<WritingCollectionItem, 'path' | 'body' | 'title'>>('/api/getPost', {
   key: computed(() => `writing-post:${path.value}`),
   query: computed(() => ({ path: path.value })),
   lazy: true,
 })
+
+const article = computed(() => (post.value?.path === path.value ? post.value : undefined))
 
 const showTableOfContents = computed(() => {
   const tocLinks = article.value?.body.toc?.links
@@ -54,7 +59,14 @@ watchPostEffect(onCleanup => {
 </script>
 
 <template>
-  <section v-if="article" ref="postContainerRef">
+  <QueryError
+    v-if="error"
+    detail
+    :status-code="error.statusCode"
+    :pending="pending"
+    @retry="refresh()"
+  />
+  <section v-else-if="article" ref="postContainerRef">
     <ContentRenderer class="markdown-body" :value="article" />
     <client-only>
       <TableOfContents
@@ -89,7 +101,7 @@ watchPostEffect(onCleanup => {
       </template>
     </client-only>
   </section>
-  <p v-else-if="!pending" role="status">文章不存在或尚未发布。</p>
+  <p v-else role="status">文章加载中…</p>
 </template>
 
 <style scoped>

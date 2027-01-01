@@ -111,6 +111,25 @@ function buildDetailHtml(post, options = {}) {
   ].join('')
 }
 
+function errorHtml(statusCode = 404, message = '文章不存在或尚未发布。') {
+  return `<!doctype html><html lang="zh-CN"><head><title>${statusCode} · 0x7A79</title></head><body><main><p>${message}</p></main></body></html>`
+}
+
+function buildBaseRoutes(post) {
+  return {
+    '/': { body: buildHomeHtml([post]) },
+    '/api/getAllPosts': {
+      contentType: 'application/json; charset=utf-8',
+      body: JSON.stringify([{ path: post.path, title: post.title, published: true, draft: false }]),
+    },
+    '/writing': { body: buildWritingHtml([post]) },
+    '/rss.xml': {
+      contentType: 'application/rss+xml; charset=utf-8',
+      body: buildRssXml([post]),
+    },
+  }
+}
+
 function buildRssXml(posts, options = {}) {
   if (options.rawXml !== undefined) return options.rawXml
   const itemsXml = posts
@@ -144,10 +163,10 @@ async function startMockSite(routes) {
   const server = http.createServer((request, response) => {
     const requestUrl = request.url || '/'
     requests.push({ method: request.method, url: requestUrl })
-    const route = routes[requestUrl]
+    const route = routes[requestUrl] ?? routes[requestUrl.split('?')[0]]
     if (!route) {
-      response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
-      response.end('Not Found')
+      response.writeHead(404, { 'content-type': 'text/html; charset=utf-8' })
+      response.end(errorHtml(404))
       return
     }
     response.writeHead(route.status ?? 200, {
@@ -475,5 +494,96 @@ test('scene 3: valid empty site with zero public posts passes, while unexpected 
     assert.match(failResult.stderr, /invalid RSS structure/)
   } finally {
     await leakyEmptySite.close()
+  }
+})
+
+test('scene 4: 5xx detail and getPost failures remain failure signals', async () => {
+  const sortPost = { path: '/writing/sort', title: '排序', bodyHtml: '<p>正文</p>' }
+  const draftPost = { path: '/writing/markdown-preview', title: 'Markdown 排版预览' }
+  const mockSite = await startMockSite({
+    ...buildBaseRoutes(sortPost),
+    '/writing/sort': { status: 500, body: errorHtml(500, '文章加载失败，请刷新重试。') },
+    '/writing/markdown-preview': {
+      status: 503,
+      body: errorHtml(503, '文章加载失败，请刷新重试。'),
+    },
+    '/api/getPost?path=%2Fwriting%2Fmarkdown-preview': {
+      status: 503,
+      contentType: 'application/json; charset=utf-8',
+      body: '{}',
+    },
+  })
+
+  try {
+    const cliResult = await runSmokeCli([
+      '--url',
+      mockSite.baseUrl,
+      '--expected-json',
+      JSON.stringify({
+        publicPosts: [{ path: sortPost.path, title: sortPost.title }],
+        draftPosts: [{ path: draftPost.path, title: draftPost.title }],
+      }),
+    ])
+
+    assert.equal(cliResult.exitCode, 1)
+    assert.match(cliResult.stderr, /GET \/writing\/sort returned HTTP 500, expected 200/)
+    assert.match(
+      cliResult.stderr,
+      /GET \/writing\/markdown-preview returned HTTP 503, expected 404 \(server\/query failure\)/,
+    )
+    assert.match(
+      cliResult.stderr,
+      /GET \/api\/getPost\?path=\/writing\/markdown-preview returned HTTP 503, expected 404 \(server\/query failure\)/,
+    )
+  } finally {
+    await mockSite.close()
+  }
+})
+
+test('scene 5: 200 null/draft regressions and 404 article body leaks fail', async () => {
+  const sortPost = { path: '/writing/sort', title: '排序', bodyHtml: '<p>正文</p>' }
+  const draftPost = {
+    path: '/writing/markdown-preview',
+    title: 'Markdown 排版预览',
+    bodyHtml: '<p>草稿</p>',
+  }
+  const leakPost = { path: '/writing/nuxt', title: 'Nuxt', bodyHtml: '<p>草稿正文</p>' }
+  const mockSite = await startMockSite({
+    ...buildBaseRoutes(sortPost),
+    '/writing/sort': { body: buildDetailHtml(sortPost) },
+    '/writing/markdown-preview': { body: buildDetailHtml(draftPost) },
+    '/writing/nuxt': { status: 404, body: buildDetailHtml(leakPost) },
+    '/api/getPost?path=%2Fwriting%2Fmarkdown-preview': {
+      contentType: 'application/json; charset=utf-8',
+      body: 'null',
+    },
+  })
+
+  try {
+    const cliResult = await runSmokeCli([
+      '--url',
+      mockSite.baseUrl,
+      '--expected-json',
+      JSON.stringify({
+        publicPosts: [{ path: sortPost.path, title: sortPost.title }],
+        draftPosts: [
+          { path: draftPost.path, title: draftPost.title },
+          { path: leakPost.path, title: leakPost.title },
+        ],
+      }),
+    ])
+
+    assert.equal(cliResult.exitCode, 1)
+    assert.match(
+      cliResult.stderr,
+      /GET \/writing\/markdown-preview returned HTTP 200, expected 404/,
+    )
+    assert.match(
+      cliResult.stderr,
+      /GET \/api\/getPost\?path=\/writing\/markdown-preview returned HTTP 200, expected 404/,
+    )
+    assert.match(cliResult.stderr, /GET \/writing\/nuxt 404 page rendered an article body/)
+  } finally {
+    await mockSite.close()
   }
 })

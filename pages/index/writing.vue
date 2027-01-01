@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '#app'
 import PostList from '~/components/writing/PostList.vue'
+import QueryError from '~/components/writing/QueryError.vue'
 
 const route = useRoute()
 const path = computed(() => route.path.replace(/\/$/, ''))
@@ -9,6 +10,7 @@ const {
   pending,
   status,
   error,
+  refresh,
 } = await useFetch('/api/getAllPosts', {
   key: 'writing-posts',
   lazy: true,
@@ -24,7 +26,7 @@ useHead({
 </script>
 
 <template>
-  <div v-if="error" role="alert">文章加载失败，请刷新重试。</div>
+  <QueryError v-if="error" :status-code="error.statusCode" :pending="pending" @retry="refresh()" />
   <div v-else class="writing" :class="{ reading: path !== '/writing' }">
     <PostList class="posts" :posts="posts ?? []" :pending="isPostsPending" />
     <article v-if="path !== '/writing'" :key="path">

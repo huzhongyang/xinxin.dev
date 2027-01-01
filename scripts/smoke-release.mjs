@@ -6,6 +6,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(scriptDir, '..')
 const DEFAULT_BASE_URL = 'https://www.0x7a79.com'
 const DEFAULT_TIMEOUT_MS = 15000
+const UNKNOWN_POST_PATH = '/writing/__smoke_missing_post__'
 
 const VOID_TAGS = new Set([
   'area',
@@ -960,6 +961,38 @@ export async function runSmokeCheck(options = {}) {
     }
 
     notes.push(`GET ${detailPath} OK (200), body text length: ${visibleBody.text.length}`)
+  }
+
+  const notFoundTargets = [...draftPosts.map(post => post.path), UNKNOWN_POST_PATH].flatMap(
+    postPath => [
+      { label: postPath, url: `${baseUrl}${postPath}`, isPage: true },
+      {
+        label: `/api/getPost?path=${postPath}`,
+        url: `${baseUrl}/api/getPost?path=${encodeURIComponent(postPath)}`,
+        isPage: false,
+      },
+    ],
+  )
+  const notFoundResponses = await Promise.all(
+    notFoundTargets.map(async ({ label, url, isPage }) => ({
+      label,
+      isPage,
+      response: await fetchText(url, timeoutMs),
+    })),
+  )
+  for (const { label, isPage, response } of notFoundResponses) {
+    if (!response.ok) {
+      errors.push(`GET ${label} request failed for ${baseUrl}${label}: ${response.error}`)
+    } else if (response.status !== 404) {
+      const suffix = response.status >= 500 ? ' (server/query failure)' : ''
+      errors.push(`GET ${label} returned HTTP ${response.status}, expected 404${suffix}`)
+    } else if (isPage) {
+      if (!isValidHtmlDocument(response.text)) {
+        errors.push(`GET ${label} 404 response did not return a valid HTML document`)
+      } else if (extractArticleBody(response.text) !== null) {
+        errors.push(`GET ${label} 404 page rendered an article body`)
+      }
+    }
   }
 
   return {
