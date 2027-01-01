@@ -3,7 +3,10 @@ import type { WritingCollectionItem } from '@nuxt/content'
 
 import QueryError from '~/components/writing/QueryError.vue'
 import TableOfContents from '~/components/writing/TableOfContens.vue'
+import type { WritingHeadPost } from '~/composables/setups'
+import { setupWritingHead } from '~/composables/setups'
 
+const props = defineProps<{ postMeta?: WritingHeadPost }>()
 const route = useRoute()
 const path = computed(() => route.path.replace(/\/$/, ''))
 const {
@@ -18,6 +21,8 @@ const {
 })
 
 const article = computed(() => (post.value?.path === path.value ? post.value : undefined))
+
+setupWritingHead(() => (article.value && !error.value ? props.postMeta : undefined))
 
 const showTableOfContents = computed(() => {
   const tocLinks = article.value?.body.toc?.links

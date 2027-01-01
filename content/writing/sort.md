@@ -2,7 +2,7 @@
 title: 排序
 published: true
 draft: false
-description: "排序"
+description: "用 TypeScript 示例讲解冒泡、选择、插入、快速和堆排序，对比它们的时间复杂度、空间复杂度和稳定性。"
 date: 2024-11-13
 created: 2024-11-13 21:35:15
 modified: 2024-11-13 23:51:43

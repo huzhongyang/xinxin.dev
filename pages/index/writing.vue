@@ -31,7 +31,7 @@ useHead({
     <PostList class="posts" :posts="posts ?? []" :pending="isPostsPending" />
     <article v-if="path !== '/writing'" :key="path">
       <NuxtLink class="back" to="/writing"> ← 返回文章列表 </NuxtLink>
-      <NuxtPage :transition="false" />
+      <NuxtPage :transition="false" :post-meta="currentPost" />
     </article>
   </div>
 </template>
